@@ -203,6 +203,53 @@ const PROFILE_2_1_220: ClaudeCodeProfile = ClaudeCodeProfile {
     },
 };
 
+/// Claude Code 2.1.218 画像。
+///
+/// 身份字段来自 claude-code-analysis `versions/2.1.218` 归档 binary meta。
+/// cch 与 172+ 同 seed/preimage 族（`canon/cch.md`）；request/telemetry 先对齐 2.1.220 抓包表，
+/// 后续本仓钉死 betas 差集后再收紧。
+const PROFILE_2_1_218: ClaudeCodeProfile = ClaudeCodeProfile {
+    key: "2.1.218",
+    identity: IdentityProfile {
+        version: "2.1.218",
+        version_base: "2.1.218",
+        build_time: "2026-07-22T17:40:42Z",
+        stainless_package_version: STAINLESS_PACKAGE_VERSION,
+        stainless_runtime_version: STAINLESS_RUNTIME_VERSION,
+    },
+    access_policy: AccessPolicyProfile {
+        allowed_claude_code_versions: "2.1.89-2.1.220",
+    },
+    request: RequestProfile {
+        message_beta_tokens: MESSAGE_BETA_TOKENS,
+        fable_message_beta_tokens: FABLE_MESSAGE_BETA_TOKENS,
+        count_tokens_beta_tokens: COUNT_TOKENS_BETA_TOKENS,
+        oauth_beta_token: OAUTH_BETA_TOKEN,
+        code_triggers_beta_token: CODE_TRIGGERS_BETA_TOKEN,
+        mcp_servers_beta_token: MCP_SERVERS_BETA_TOKEN,
+        fable_fallback_model: "claude-opus-5",
+        opus_default_max_tokens_model: "claude-opus-5",
+        message_body_order: MessageBodyOrderProfile::ClaudeCode21220,
+    },
+    billing: BillingProfile {
+        cc_version_algorithm: CcVersionAlgorithm::Sha256TextPositions,
+        cch_profile: CchProfile::ClaudeCode2172Plus,
+    },
+    telemetry: TelemetryProfile {
+        shape: TelemetryShape::ClaudeCode2185,
+        growthbook_user_agent: "Bun/1.4.0",
+        default_model: "claude-opus-5",
+        base_beta_tokens: MESSAGE_BETA_TOKENS,
+    },
+    endpoints: EndpointProfile {
+        event_logging_path: EVENT_LOGGING_V2_PATH,
+        event_logging_legacy_path: EVENT_LOGGING_LEGACY_PATH,
+        bootstrap_cedar_basin: Some("2026-08-31"),
+        bootstrap_fable_cwk_cfg_key: Some("marigold"),
+        bootstrap_opus_cwk_cfg_key: Some("belladonna"),
+    },
+};
+
 const PROFILE_2_1_185: ClaudeCodeProfile = ClaudeCodeProfile {
     key: "2.1.185",
     identity: IdentityProfile {
@@ -413,8 +460,9 @@ const PROFILE_2_1_197: ClaudeCodeProfile = ClaudeCodeProfile {
     },
 };
 
-static CLAUDE_CODE_PROFILES: [&ClaudeCodeProfile; 6] = [
+static CLAUDE_CODE_PROFILES: [&ClaudeCodeProfile; 7] = [
     &PROFILE_2_1_220,
+    &PROFILE_2_1_218,
     &PROFILE_2_1_197,
     &PROFILE_2_1_195,
     &PROFILE_2_1_187,
@@ -583,6 +631,18 @@ mod tests {
         assert_eq!(
             profile_for_key("2.1.173").unwrap().identity.version,
             "2.1.173"
+        );
+        assert_eq!(
+            profile_for_key("2.1.218").unwrap().identity.version,
+            "2.1.218"
+        );
+        assert_eq!(
+            profile_for_key("2.1.218").unwrap().identity.build_time,
+            "2026-07-22T17:40:42Z"
+        );
+        assert_eq!(
+            profile_for_version("2.1.218").identity.version,
+            "2.1.218"
         );
         assert!(profile_for_key("2.1.999").is_err());
         assert_eq!(
