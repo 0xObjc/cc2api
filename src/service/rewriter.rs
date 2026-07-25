@@ -1883,8 +1883,6 @@ fn refresh_cch_attestation(mut body: Vec<u8>, version: &str) -> Vec<u8> {
 }
 
 fn cch_attestation_input(body: &[u8], version: &str) -> Vec<u8> {
-    // 2.1.218: 本仓 claude-code-analysis 官方还原（seed 0x4D6592… + blank model + drop max_tokens）。
-    // 与 172+ 同 preimage 族；原先未收录会导致 version=2.1.218 掉进 legacy seed。
     if !matches!(
         normalize_version(version),
         "2.1.172"
@@ -1942,7 +1940,6 @@ fn random_cc_version_suffix(bytes: [u8; 2]) -> String {
 /// 返回指定 Claude Code 版本使用的 CCH attestation seed。
 fn cch_attestation_seed(version: &str) -> u64 {
     match normalize_version(version) {
-        // 2.1.218: Frida XXH64_reset 实锤 seed（claude-code-analysis canon/cch.md）。
         "2.1.156" | "2.1.169" | "2.1.172" | "2.1.173" | "2.1.185" | "2.1.187" | "2.1.195"
         | "2.1.197" | "2.1.218" | "2.1.220" => CCH_ATTESTATION_SEED_2156,
         _ => CCH_ATTESTATION_SEED_LEGACY,
@@ -10559,7 +10556,6 @@ mod tests {
         let expected_cch = format!("cch={:05x}", expected_hash & 0xFFFFF);
         assert!(String::from_utf8(out).unwrap().contains(&expected_cch));
 
-        // 2.1.218 与 173 同 preimage 族 + 官方 seed，hash 应一致。
         let out_218 = compute_cch_attestation(body.to_vec(), "2.1.218");
         assert!(String::from_utf8(out_218).unwrap().contains(&expected_cch));
     }

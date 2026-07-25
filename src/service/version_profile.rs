@@ -203,11 +203,6 @@ const PROFILE_2_1_220: ClaudeCodeProfile = ClaudeCodeProfile {
     },
 };
 
-/// Claude Code 2.1.218 画像。
-///
-/// 身份字段来自 claude-code-analysis `versions/2.1.218` 归档 binary meta。
-/// cch 与 172+ 同 seed/preimage 族（`canon/cch.md`）；request/telemetry 先对齐 2.1.220 抓包表，
-/// 后续本仓钉死 betas 差集后再收紧。
 const PROFILE_2_1_218: ClaudeCodeProfile = ClaudeCodeProfile {
     key: "2.1.218",
     identity: IdentityProfile {
